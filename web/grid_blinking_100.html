@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>100人网格起点 + 闪烁耗尽版</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="panel">
+        <div class="panel-head">
+          <h1>100人网格起点 + 闪烁耗尽版</h1>
+          <p><a class="report-back" href="index.html">返回总览</a></p>
+        </div>
+      </section>
+      
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Special Variant</p>
+          <h1>100 人 10×10 起点，人物随机移动，事件闪烁并耗尽</h1>
+          <p class="lead">这页只展示一个单独版本：100 个人先整齐站成 10×10，再开始随机移动；事件会随机出现、熄灭，并在被触发后永久消失。</p>
+          <div class="hero-metrics">
+      <article class="metric">
+        <div>人物数量</div>
+        <strong>100</strong>
+      </article>
+    
+      <article class="metric">
+        <div>事件数量</div>
+        <strong>50</strong>
+      </article>
+    
+      <article class="metric">
+        <div>单次冠军 success</div>
+        <strong>10.00</strong>
+      </article>
+    
+      <article class="metric">
+        <div>单次前 20% 占比</div>
+        <strong>20.41%</strong>
+      </article>
+    
+      <article class="metric">
+        <div>100 次冠军平均 talent</div>
+        <strong>0.621</strong>
+      </article>
+    
+      <article class="metric">
+        <div>100 次冠军平均 success</div>
+        <strong>19.70</strong>
+      </article>
+    </div>
+        </div>
+        <div class="hero-media">
+          <img src="generated/media/grid_blinking_100_animation.gif" alt="grid blinking animation gif" />
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>结论</h2>
+          <p>这个版本单独看的重点不是天赋，而是规则整齐的起点，在事件会耗尽的世界里到底还能影响多大。</p>
+        </div>
+        <div class="callouts">
+          <article class="callout">
+            <strong>起点更整齐</strong>
+            <p>人物不是随机撒开，而是规则铺成 10×10 网格。</p>
+          </article>
+          <article class="callout">
+            <strong>移动照样随机</strong>
+            <p>一旦实验开始，人物速度和转向都还是按正态波动随机游走。</p>
+          </article>
+          <article class="callout">
+            <strong>机会会耗尽</strong>
+            <p>事件不是永久资源，踩中后就会消失，不能无限复用。</p>
+          </article>
+          <article class="callout">
+            <strong>真正比较的是起点结构</strong>
+            <p>报告里把它和“同样 100 人、同样规则、但随机起点”的版本直接对照。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>对照表</h2>
+          <p>这张表只比较“起点随机”和“起点 10×10 网格”两种版本。</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>版本</th>
+                <th>冠军平均 talent</th>
+                <th>冠军平均 success</th>
+                <th>前 20% success 占比</th>
+                <th>高天赋者存活率</th>
+                <th>幸运暴露离散度</th>
+              </tr>
+            </thead>
+            <tbody>
+              
+              <tr>
+                <td>随机起点 + 人物移动 + 事件闪烁耗尽</td>
+                <td>0.610</td>
+                <td>19.57</td>
+                <td>22.30%</td>
+                <td>3.01%</td>
+                <td>0.19</td>
+              </tr>
+            
+              <tr>
+                <td>10×10 网格起点 + 人物移动 + 事件闪烁耗尽</td>
+                <td>0.614</td>
+                <td>19.27</td>
+                <td>22.20%</td>
+                <td>2.84%</td>
+                <td>0.19</td>
+              </tr>
+            
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>图和动画</h2>
+          <p>这里直接看这个版本的初始布局、结果分布和动画。</p>
+        </div>
+        <div class="figure-grid">
+          <figure class="figure-card">
+            <img src="generated/figures/grid_blinking_100_initial_world.png" alt="grid initial snapshot" />
+            <figcaption>100 人初始 10×10 网格站位。</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="generated/figures/grid_blinking_100_success_distribution.png" alt="grid success distribution" />
+            <figcaption>这个版本单次实验的 success 分布。</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="generated/figures/grid_blinking_100_talent_success.png" alt="grid talent success" />
+            <figcaption>这个版本里 talent 和 success 的关系。</figcaption>
+          </figure>
+          <figure class="figure-card">
+            <img src="generated/media/grid_blinking_100_animation.gif" alt="grid blinking gif" />
+            <figcaption>人物开始随机移动后，事件会闪烁并在触发后耗尽。</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>有趣案例</h2>
+          <p>不是大道理，直接看这个版本里冒出来的人。</p>
+        </div>
+        <div class="cases">
+          
+              <article class="case">
+                <strong>单次实验冠军</strong>
+                <p>talent: 0.605</p>
+                <p>最终 success: 10.00</p>
+                <p>幸运 0 次，倒霉 0 次</p>
+                <p>起点再整齐，最后冲到前面的也还是更会接住好运的人。</p>
+              </article>
+            
+              <article class="case">
+                <strong>单次实验最高天赋者</strong>
+                <p>talent: 0.913</p>
+                <p>最终 success: 10.00</p>
+                <p>幸运 0 次，倒霉 0 次</p>
+                <p>天赋最高的人，依旧不保证是冠军。</p>
+              </article>
+            
+              <article class="case">
+                <strong>单次实验最倒霉者</strong>
+                <p>talent: 0.507</p>
+                <p>最终 success: 5.00</p>
+                <p>幸运 0 次，倒霉 1 次</p>
+                <p>事件会耗尽，但坏运照样足够把人压到很低。</p>
+              </article>
+            
+              <article class="case">
+                <strong>100 次实验总冠军</strong>
+                <p>talent: 0.547</p>
+                <p>最终 success: 40.00</p>
+                <p>幸运 2 次，倒霉 0 次</p>
+                <p>100 次里最夸张的一次，还是靠连续吃到好运。</p>
+              </article>
+            
+        </div>
+      </section>
+
+    </main>
+  </body>
+</html>

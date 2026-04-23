@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Talent vs Luck 实验复刻</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Talent vs Luck</p>
+          <h1>运气不是配角，它经常直接改写赢家名单</h1>
+          <p class="lead">
+            这个页面复刻的是论文《Talent vs Luck: the role of randomness in success and failure》。
+            先用 Python 把实验核跑出来，再把结果、图表、案例和动画塞进一个能直接看的网页里。
+          </p>
+          <div class="hero-metrics" id="hero-metrics"></div>
+        </div>
+        <div class="hero-media">
+          <canvas id="world-canvas" width="720" height="720"></canvas>
+          <div class="controls">
+            <button id="play-toggle">暂停</button>
+            <input id="timeline" type="range" min="0" max="80" value="0" />
+            <span id="step-label">step 0 / 80</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>一句话结论</h2>
+          <p>天赋决定你能不能接住机会，运气决定机会会不会砸到你。</p>
+        </div>
+        <div class="callouts" id="callouts"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>报告切换器</h2>
+          <p>6 份报告现在都集中在这一个页面里，你可以直接切换看。</p>
+        </div>
+        <div class="report-tabs" id="report-tabs"></div>
+        <div class="report-viewer" id="report-viewer"></div>
+      </section>
+
+      <section class="panel simulator-panel">
+        <div class="panel-head">
+          <h2>实时模拟器</h2>
+          <p>切换五种机制，拖动参数，看系统怎么变形。</p>
+        </div>
+        <div class="simulator-layout">
+          <div class="simulator-sidebar">
+            <div class="simulator-card">
+              <label class="sim-select-label" for="sim-mode">机制</label>
+              <select id="sim-mode">
+                <option value="original">原版：人物固定，事件游走</option>
+                <option value="moving">人物移动，事件游走</option>
+                <option value="moving_lucky_static">人物移动，幸运不动</option>
+                <option value="moving_all_static">人物移动，幸运和倒霉都不动</option>
+                <option value="blinking_consumed">人物移动，事件闪烁并耗尽</option>
+              </select>
+              <p class="sim-mode-note" id="sim-mode-note"></p>
+            </div>
+
+            <div class="sim-controls-grid" id="sim-controls-grid"></div>
+
+            <div class="simulator-actions">
+              <button id="sim-reset">重新生成</button>
+              <button id="sim-play-toggle">暂停</button>
+              <button id="sim-step">单步</button>
+              <button id="sim-random-seed">换种子</button>
+            </div>
+          </div>
+
+          <div class="simulator-stage">
+            <canvas id="sim-canvas" width="720" height="720"></canvas>
+            <div class="simulator-status">
+              <span id="sim-step-label">step 0 / 80</span>
+              <span id="sim-seed-label">seed 20260422</span>
+            </div>
+            <div class="sim-stats" id="sim-stats"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel specific-people-panel">
+        <div class="panel-head">
+          <h2>固定人物版 MVP</h2>
+          <p>4 个固定画像共享同一套随机世界，看谁更能接住好运、扛住坏运。</p>
+        </div>
+        <div class="specific-summary-cards" id="specific-summary-cards"></div>
+        <div class="specific-layout">
+          <div class="specific-profiles" id="specific-profile-cards"></div>
+          <div class="specific-main">
+            <div class="specific-chart-card">
+              <div class="specific-card-head">
+                <h3>代表运行 success 轨迹</h3>
+                <p id="specific-run-note"></p>
+              </div>
+              <div id="specific-trajectory-chart"></div>
+            </div>
+
+            <div class="specific-grid-2">
+              <div class="specific-chart-card">
+                <div class="specific-card-head">
+                  <h3>多轮平均终局</h3>
+                  <p>看长期均值，不被单次极端值骗。</p>
+                </div>
+                <div id="specific-outcome-chart"></div>
+              </div>
+
+              <div class="specific-chart-card">
+                <div class="specific-card-head">
+                  <h3>最终排名频率</h3>
+                  <p>看 4 个人谁更常拿到第 1。</p>
+                </div>
+                <div id="specific-rank-table"></div>
+              </div>
+            </div>
+
+            <div class="specific-chart-card">
+              <div class="specific-card-head">
+                <h3>终局分布箱线图</h3>
+                <p>这里看的是 1000 次实验后的分布，不是单次故事。</p>
+              </div>
+              <div id="specific-boxplot-chart"></div>
+            </div>
+
+            <div class="specific-grid-2">
+              <div class="specific-chart-card">
+                <div class="specific-card-head">
+                  <h3>运气 / 坏运敏感度</h3>
+                  <p>去掉好运或坏运后，均值会偏多少。</p>
+                </div>
+                <div id="specific-sensitivity-table"></div>
+              </div>
+
+              <div class="specific-chart-card">
+                <div class="specific-card-head">
+                  <h3>参数影响度</h3>
+                  <p>参数统一上调 0.1 时，中位终局增幅有多大。</p>
+                </div>
+                <div id="specific-parameter-impact"></div>
+              </div>
+            </div>
+
+            <div class="specific-chart-card">
+              <div class="specific-card-head">
+                <h3>代表运行事件时间轴</h3>
+                <p>只展示发生了命中的 step。</p>
+              </div>
+              <div id="specific-event-timeline"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>有趣案例</h2>
+          <p>不是抽象大道理，直接看实验里冒出来的真人样本。</p>
+        </div>
+        <div class="cases" id="cases"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>机制对照实验</h2>
+          <p>直接比较原版、人物移动版、人物游走、幸运不动版、人物游走、幸运和倒霉都不动版、人物移动+事件闪烁耗尽版。</p>
+        </div>
+        <div class="table-wrap">
+          <table id="mobility-table">
+            <thead>
+              <tr>
+                <th>版本</th>
+                <th>冠军平均 talent</th>
+                <th>冠军平均 success</th>
+                <th>前 20% success 占比</th>
+                <th>高天赋者存活率</th>
+                <th>幸运暴露离散度</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>核心图表</h2>
+          <p>下面这些图就是这次复刻跑出来的关键证据。</p>
+        </div>
+        <div class="figure-grid" id="figure-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>资助策略</h2>
+          <p>最反直觉的一段：平均分，往往比只奖“现在最成功的人”更有效。</p>
+        </div>
+        <div class="table-wrap">
+          <table id="funding-table">
+            <thead>
+              <tr>
+                <th>策略</th>
+                <th>E_norm</th>
+                <th>P_T</th>
+                <th>P*_T</th>
+                <th>F_T</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>动画文件</h2>
+          <p>如果你想直接看成品文件，这里也给了现成 GIF。</p>
+        </div>
+        <img id="gif-preview" alt="world animation gif" />
+      </section>
+    </main>
+
+    <script src="generated/data/site_data.js"></script>
+    <script src="generated/data/animation.js"></script>
+    <script src="app.js" type="module"></script>
+  </body>
+  </html>
